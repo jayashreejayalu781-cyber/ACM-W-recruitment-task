@@ -232,16 +232,20 @@
             "question1 0.5s ease, question2 0.5s ease 0.5s";
           index++;
           clicked = true;
-          if (index <= quizData.length) {
-            renderQuestion(index);
+          if (localStorage.getItem("username") == null) {
+            window.location.href = "taskFile2.html";
           } else {
-            question.innerHTML = `<h1>Quiz over</h1>`;
-            question.style.textAlign = "center";
-            option.innerHTML = "";
-            next.style.display = "none";
-            option.innerHTML = `<p>Nice work <b>${localStorage.getItem("username")}</b> you scored ${count}/${quizData.length}</p>`;
-            localStorage.clear();
-            option.style.fontSize = "20px";
+            if (index <= quizData.length) {
+              renderQuestion(index);
+            } else {
+              question.innerHTML = `<h1>Quiz over</h1>`;
+              question.style.textAlign = "center";
+              option.innerHTML = "";
+              next.style.display = "none";
+              option.innerHTML = `<p>Nice work <b>${localStorage.getItem("username")}</b> you scored ${count}/${quizData.length}</p>`;
+              localStorage.clear();
+              option.style.fontSize = "20px";
+            }
           }
         });
       }
